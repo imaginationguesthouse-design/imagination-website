@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { AuthModal, type AuthMode } from '@/components/auth/AuthModal';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { guestHouse } from '@/data/guestHouse';
 
 const NAV_LINKS = [
@@ -14,8 +13,6 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<AuthMode | null>(null);
-  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -25,33 +22,9 @@ export function Navbar() {
   }, []);
 
   const solid = scrolled || open;
-
-  const handleLogout = () => {
-    setOpen(false);
-    setLoggedIn(false);
-  };
-
-  const handleAuthSubmit = () => {
-    setLoggedIn(true);
-    setAuthMode(null);
-  };
   const textTone = solid ? 'text-forest-900' : 'text-sand-50';
 
-  const authLink = (
-    <li>
-      <button
-        type="button"
-        onClick={loggedIn ? handleLogout : () => setAuthMode('login')}
-        className={`group relative text-sm font-medium uppercase tracking-[0.16em] transition duration-300 hover:text-brass-700 ${textTone}`}
-      >
-        {loggedIn ? 'Log out' : 'Login'}
-        <span className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-brass-500 transition duration-500 group-hover:scale-x-100" />
-      </button>
-    </li>
-  );
-
   return (
-    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         solid
@@ -80,7 +53,21 @@ export function Navbar() {
               </a>
             </li>
           ))}
-          {authLink}
+          <li>
+            <a
+              href={guestHouse.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] transition duration-300 ${
+                solid
+                  ? 'border-forest-900 bg-forest-900 text-sand-50 hover:border-brass-700 hover:bg-brass-700'
+                  : 'border-sand-50/50 bg-sand-50/10 text-sand-50 backdrop-blur-sm hover:border-brass-300 hover:bg-brass-500/20'
+              }`}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              Book on WhatsApp
+            </a>
+          </li>
         </ul>
 
         <button
@@ -114,19 +101,18 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={loggedIn ? handleLogout : () => setAuthMode('login')}
-            className="mt-3 rounded-full border border-forest-800/20 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-forest-900 transition hover:border-brass-500 hover:text-brass-700"
+          <a
+            href={guestHouse.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-forest-900 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-sand-50 transition hover:bg-brass-700"
           >
-            {loggedIn ? 'Log out' : 'Login'}
-          </button>
+            <MessageCircle className="h-4 w-4" />
+            Book on WhatsApp
+          </a>
         </div>
       </div>
     </header>
-      {authMode && (
-        <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} onSubmit={handleAuthSubmit} />
-      )}
-    </>
   );
 }
