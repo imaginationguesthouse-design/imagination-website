@@ -1,4 +1,4 @@
-import { ArrowDown, MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
 import { guestHouse } from '@/data/guestHouse';
 
 export function Hero() {
@@ -53,10 +53,15 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-px sm:mt-16 overflow-hidden rounded-3xl border border-sand-50/15 bg-sand-50/10 backdrop-blur-md sm:grid-cols-3">
+        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-sand-50/15 bg-sand-50/10 backdrop-blur-md sm:mt-16 sm:grid-cols-3">
           <HeroFact label="Check-in" value={guestHouse.checkIn.time} />
           <HeroFact label="Check-out" value={guestHouse.checkOut.time} />
-          <HeroFact label="Location" value={guestHouse.location} className="col-span-2 sm:col-span-1" />
+          <HeroFact
+            label="Location"
+            value={guestHouse.location}
+            href={guestHouse.mapsUrl}
+            className="col-span-2 sm:col-span-1"
+          />
         </dl>
       </div>
     </section>
@@ -66,12 +71,36 @@ export function Hero() {
 type HeroFactProps = {
   label: string;
   value: string;
+  href?: string;
   className?: string;
 };
 
-function HeroFact({ label, value, className = '' }: HeroFactProps) {
+function HeroFact({ label, value, href, className = '' }: HeroFactProps) {
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`group flex h-full flex-col gap-1.5 bg-forest-900/40 p-5 transition-colors duration-300 hover:bg-forest-900/65 sm:p-6 ${className}`}
+      >
+        <dt className="flex items-center justify-between text-[0.68rem] uppercase tracking-[0.24em] text-brass-300">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5" />
+            {label}
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </dt>
+        <dd className="my-auto font-display text-2xl text-sand-50 sm:text-3xl">{value}</dd>
+        <span className="mt-1 text-xs tracking-wide text-brass-300/90 underline-offset-4 group-hover:underline">
+          View on Google Maps
+        </span>
+      </a>
+    );
+  }
+
   return (
-    <div className={`flex flex-col h-full gap-1.5 bg-forest-900/40 p-5 sm:p-6 ${className}`}>
+    <div className={`flex h-full flex-col gap-1.5 bg-forest-900/40 p-5 sm:p-6 ${className}`}>
       <dt className="text-[0.68rem] uppercase tracking-[0.24em] text-brass-300">{label}</dt>
       <dd className="my-auto font-display text-2xl text-sand-50 sm:text-3xl">{value}</dd>
     </div>
