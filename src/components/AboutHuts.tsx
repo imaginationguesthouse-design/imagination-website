@@ -61,7 +61,7 @@ function MaterialCardItem({ card }: { card: MaterialCard }) {
   return (
     <article
       onClick={handleCardTap}
-      className={`group relative flex shrink-0 snap-start overflow-hidden rounded-3xl border border-forest-800/10 shadow-[0_20px_50px_-30px_rgba(16,35,27,0.35)] aspect-[4/5] w-[78%] sm:aspect-[3/4] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] ${
+      className={`relative flex aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl border border-forest-800/10 shadow-[0_20px_50px_-30px_rgba(16,35,27,0.35)] sm:aspect-[3/4] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] ${
         hasMultiplePhotos ? 'cursor-pointer select-none' : ''
       }`}
     >
@@ -146,7 +146,7 @@ export function AboutHuts() {
   return (
     <section id="about" className="scroll-mt-24 overflow-hidden px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="flex flex-col gap-4 items-center text-center">
+        <div className="flex flex-col items-center gap-4 text-center">
           <span className="eyebrow">The Huts</span>
           <h2 className="text-4xl sm:text-5xl">Built by hand. Rooted in Tamil tradition.</h2>
           <p className="max-w-[680px] text-base leading-[1.5] text-forest-700 sm:text-lg">
@@ -154,7 +154,7 @@ export function AboutHuts() {
           </p>
         </div>
 
-        <div className="relative mt-10 sm:mt-14">
+        <div className="mt-10 sm:mt-14">
           <div
             ref={scrollRef}
             onScroll={handleScroll}
@@ -165,58 +165,39 @@ export function AboutHuts() {
             ))}
           </div>
 
-          {/* Desktop/laptop side arrows only */}
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex - 1)}
-            className="absolute left-0 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow-lg transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300 md:flex"
-            aria-label="Previous card"
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex + 1)}
-            className="absolute right-0 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow-lg transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300 md:flex"
-            aria-label="Next card"
-          >
-            <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
-          </button>
-        </div>
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => scrollToIndex(activeIndex - 1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow-md transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300"
+              aria-label="Previous card"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
+            </button>
 
-        {/* Dots + mobile-only arrows below the cards */}
-        <div className="mt-5 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex - 1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300 md:hidden"
-            aria-label="Previous card"
-          >
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
-          </button>
+            <div className="flex items-center justify-center gap-2">
+              {CARDS.map((card, i) => (
+                <button
+                  key={card.title}
+                  type="button"
+                  onClick={() => scrollToIndex(i)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === activeIndex ? 'w-7 bg-brass-400' : 'w-1.5 bg-forest-800/20 hover:bg-forest-800/40'
+                  }`}
+                  aria-label={`Go to ${card.title}`}
+                />
+              ))}
+            </div>
 
-          <div className="flex items-center justify-center gap-2">
-            {CARDS.map((card, i) => (
-              <button
-                key={card.title}
-                type="button"
-                onClick={() => scrollToIndex(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === activeIndex ? 'w-7 bg-brass-400' : 'w-1.5 bg-forest-800/20 hover:bg-forest-800/40'
-                }`}
-                aria-label={`Go to ${card.title}`}
-              />
-            ))}
+            <button
+              type="button"
+              onClick={() => scrollToIndex(activeIndex + 1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow-md transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300"
+              aria-label="Next card"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex + 1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-800 text-brass-300 shadow transition hover:bg-brass-500 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-300 md:hidden"
-            aria-label="Next card"
-          >
-            <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
-          </button>
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-6 sm:mt-16">
