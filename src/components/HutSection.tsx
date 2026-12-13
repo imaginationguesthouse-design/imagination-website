@@ -60,8 +60,8 @@ export function HutSection() {
 
             <ul className="flex flex-col divide-y divide-forest-800/10 border-y border-forest-800/10">
               {hut.features.map(({ title, description, icon: Icon }) => (
-                <li key={title} className="group flex gap-4 py-5">
-                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-800 text-brass-300 transition duration-500 group-hover:bg-brass-500 group-hover:text-forest-900">
+                <li key={title} className="flex gap-4 py-5">
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-800 text-brass-300">
                     <Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
                   <div className="flex flex-col gap-1">
