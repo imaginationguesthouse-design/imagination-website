@@ -46,9 +46,9 @@ export function AccessAndStay() {
               {guestHouse.campusFacilities.map(({ label, icon: Icon }) => (
                 <li
                   key={label}
-                  className="group flex min-w-0 items-center gap-3 rounded-2xl border border-forest-800/10 bg-sand-50 px-4 py-4 transition duration-500 hover:border-brass-500/60 hover:shadow-[0_20px_36px_-24px_rgba(16,35,27,0.45)] sm:gap-4 sm:px-5"
+                  className="flex min-w-0 items-center gap-3 rounded-2xl border border-brass-500/60 bg-sand-50 px-4 py-4 sm:gap-4 sm:px-5"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brass-500/50 text-brass-700 transition duration-500 group-hover:bg-brass-500 group-hover:text-forest-900">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brass-500/50 text-brass-700">
                     <Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
                   <span className="min-w-0 text-sm leading-[1.4] text-forest-900 sm:text-base">{label}</span>
@@ -90,7 +90,7 @@ export function AccessAndStay() {
               description="Plan your arrival and departure with these times, and keep these rules in mind during your stay."
             />
 
-            <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <TimeCard label="Check-in from" time={guestHouse.checkIn.time} icon={LogIn} accent />
               <TimeCard label="Check-out by" time={guestHouse.checkOut.time} icon={LogOut} />
             </div>
@@ -180,7 +180,7 @@ type TimeCardProps = {
 function TimeCard({ label, time, icon: Icon, accent = false }: TimeCardProps) {
   return (
     <div
-      className={`flex min-w-0 flex-col gap-4 rounded-3xl p-5 transition duration-500 hover:-translate-y-1 sm:gap-5 sm:p-7 ${
+      className={`flex min-w-0 flex-col gap-4 rounded-3xl p-5 sm:gap-5 sm:p-7 ${
         accent
           ? 'bg-forest-800 text-sand-50 shadow-[0_30px_50px_-30px_rgba(16,35,27,0.8)]'
           : 'border border-forest-800/10 bg-sand-50 text-forest-800 shadow-[0_20px_40px_-30px_rgba(16,35,27,0.35)]'
