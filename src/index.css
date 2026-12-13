@@ -77,4 +77,9 @@
 
   .flip-card-face {
     backface-visibility: hidden;
-    -webkit-backface
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+}
