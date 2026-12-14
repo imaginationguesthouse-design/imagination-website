@@ -9,9 +9,9 @@ const galleryImages: GalleryImage[] = [
   { src: '/Bed1.jpeg', alt: 'Second bed on the floor' },
   { src: '/Interior1.jpeg', alt: 'Hut interior' },
   { src: '/Interior2.jpeg', alt: 'Hut interior details' },
-  { src: '/Balcony.jpg', alt: 'Private hut balcony' },
-  { src: '/Bathroom.jpg', alt: 'Attached bathroom with built-in water heater' },
-  { src: '/Interior.jpg', alt: 'Hut interior view' },
+  { src: '/Balcony.jpeg', alt: 'Private hut balcony' },
+  { src: '/Bathroom.jpeg', alt: 'Attached bathroom with built-in water heater' },
+  { src: '/Interior.jpeg', alt: 'Hut interior view' },
 ];
 
 const layoutClass = (index: number) =>
