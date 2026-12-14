@@ -5,9 +5,9 @@ import { Lightbox, type GalleryImage } from '@/components/Lightbox';
 import { guestHouse } from '@/data/guestHouse';
 
 const galleryImages: GalleryImage[] = [
-  { src: '/Bed.jpg', alt: 'Bed in the hut loft' },
-  { src: '/Bed1.jpg', alt: 'Second bed on the floor' },
-  { src: '/Interior1.jpg', alt: 'Hut interior' },
+  { src: '/Bed.jpeg', alt: 'Bed in the hut loft' },
+  { src: '/Bed1.jpeg', alt: 'Second bed on the floor' },
+  { src: '/Interior1.jpeg', alt: 'Hut interior' },
   { src: '/Interior2.jpeg', alt: 'Hut interior details' },
   { src: '/Balcony.jpg', alt: 'Private hut balcony' },
   { src: '/Bathroom.jpg', alt: 'Attached bathroom with built-in water heater' },
