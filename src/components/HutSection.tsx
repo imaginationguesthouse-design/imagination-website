@@ -8,7 +8,7 @@ const galleryImages: GalleryImage[] = [
   { src: '/Bed.jpg', alt: 'Bed in the hut loft' },
   { src: '/Bed1.jpg', alt: 'Second bed on the floor' },
   { src: '/Interior1.jpg', alt: 'Hut interior' },
-  { src: '/Interior2.jpg', alt: 'Hut interior details' },
+  { src: '/Interior2.jpeg', alt: 'Hut interior details' },
   { src: '/Balcony.jpg', alt: 'Private hut balcony' },
   { src: '/Bathroom.jpg', alt: 'Attached bathroom with built-in water heater' },
   { src: '/Interior.jpg', alt: 'Hut interior view' },
