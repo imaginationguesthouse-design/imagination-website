@@ -5,7 +5,7 @@ import { guestHouse } from '@/data/guestHouse';
 
 const SHARED_PHOTOS = [
   { src: '/Commomkitchen.jpg', alt: 'Common kitchen' },
-  { src: '/Commondiningtable.jpg', alt: 'Common dining table' },
+  { src: '/Commondiningtable.jpeg', alt: 'Common dining table' },
   { src: '/commondiningtable1.jpeg', alt: 'Guests enjoying a meal at the common dining table' },
   { src: '/commondiningtable2.jpeg', alt: 'Family dining together in the shared kitchen area' },
 ];
